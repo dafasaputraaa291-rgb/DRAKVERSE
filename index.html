@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DRAKVERSE V2 - Attack Menu</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #000000;
+            --primary-dark: #333333;
+            --secondary: #555555;
+            --bg-dark: #111111;
+            --bg-darker: #000000;
+            --text: #ffffff;
+            --text-dim: #cccccc;
+            --accent: #ff0000;
+            --accent-hover: #cc0000;
+            --matrix: #00ff41;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-darker);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 450px;
+            background-color: var(--bg-dark);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 30px rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .header {
+            background-color: var(--primary);
+            padding: 30px 20px;
+            text-align: center;
+            border-bottom: 3px solid var(--accent);
+        }
+        
+        .header h1 {
+            font-size: 36px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 900;
+            margin-bottom: 10px;
+            color: var(--text);
+        }
+        
+        .header .subtitle {
+            font-size: 24px;
+            color: var(--accent);
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+        
+        .content {
+            padding: 40px 30px;
+        }
+        
+        .section-title {
+            font-size: 22px;
+            margin-bottom: 25px;
+            color: var(--text);
+            text-align: center;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 10px;
+        }
+        
+        .target-section {
+            margin-bottom: 40px;
+        }
+        
+        .input-label {
+            display: block;
+            margin-bottom: 10px;
+            font-size: 16px;
+            color: var(--text-dim);
+            text-align: center;
+        }
+        
+        .phone-input-container {
+            display: flex;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 5px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 20px;
+        }
+        
+        .phone-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 15px;
+            color: var(--text);
+            font-size: 16px;
+            text-align: center;
+        }
+        
+        .phone-input:focus {
+            outline: none;
+            border: 1px solid var(--accent);
+        }
+        
+        .phone-input::placeholder {
+            color: rgba(255, 255, 255, 0.3);
+        }
+        
+        .bug-section {
+            margin-bottom: 40px;
+        }
+        
+        .bug-select-label {
+            display: block;
+            margin-bottom: 15px;
+            font-size: 18px;
+            color: var(--text-dim);
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .bug-select {
+            width: 100%;
+            padding: 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            color: var(--text);
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+            appearance: none;
+            margin-bottom: 20px;
+        }
+        
+        .bug-select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+        }
+        
+        .bug-select option {
+            background-color: var(--bg-dark);
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .bug-select option:checked {
+            background-color: var(--accent);
+            color: white;
+        }
+        
+        .send-bug-btn {
+            width: 100%;
+            padding: 20px;
+            background-color: var(--accent);
+            border: none;
+            border-radius: 5px;
+            color: var(--text);
+            font-size: 22px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .send-bug-btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 0, 0, 0.4);
+        }
+        
+        .send-bug-btn:active {
+            transform: translateY(1px);
+            box-shadow: 0 5px 15px rgba(255, 0, 0, 0.3);
+        }
+        
+        .send-bug-btn:disabled {
+            background-color: #666;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .send-bug-btn .loading {
+            display: none;
+            animation: spin 1s linear infinite;
+        }
+        
+        .send-bug-btn.sending .text {
+            display: none;
+        }
+        
+        .send-bug-btn.sending .loading {
+            display: inline-block;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 12px;
+            color: var(--text-dim);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            background-color: rgba(0, 0, 0, 0.3);
+        }
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        
+        .modal.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .modal-content {
+            background-color: var(--bg-dark);
+            padding: 40px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 400px;
+            border: 1px solid var(--accent);
+            position: relative;
+            transform: scale(0.9);
+            transition: transform 0.3s;
+        }
+        
+        .modal.active .modal-content {
+            transform: scale(1);
+        }
+        
+        .modal-header {
+            font-size: 28px;
+            color: var(--accent);
+            margin-bottom: 20px;
+            text-align: center;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        
+        .modal-body {
+            color: var(--text-dim);
+            margin-bottom: 25px;
+            text-align: center;
+        }
+        
+        .modal-input {
+            width: 100%;
+            padding: 15px;
+            margin-bottom: 20px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            color: white;
+            text-align: center;
+            font-size: 16px;
+        }
+        
+        .modal-btn {
+            padding: 15px 30px;
+            background-color: var(--accent);
+            border: none;
+            border-radius: 5px;
+            color: var(--text);
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            display: block;
+            margin: 0 auto;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            width: 100%;
+        }
+        
+        .modal-btn:hover {
+            background-color: var(--accent-hover);
+        }
+        
+        .error-message {
+            color: #ff6666;
+            margin-top: 15px;
+            font-size: 14px;
+            text-align: center;
+        }
+        
+        .result-popup {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background-color: var(--bg-dark);
+            padding: 30px;
+            border-radius: 10px;
+            border: 2px solid var(--accent);
+            z-index: 1001;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+        }
+        
+        .result-popup.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        
+        .result-popup h3 {
+            color: var(--accent);
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+        
+        .result-popup p {
+            margin-bottom: 20px;
+            color: var(--text-dim);
+        }
+        
+        .result-popup .close-btn {
+            padding: 10px 25px;
+            background-color: var(--accent);
+            border: none;
+            border-radius: 5px;
+            color: white;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                max-width: 100%;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .header .subtitle {
+                font-size: 20px;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .section-title {
+                font-size: 20px;
+            }
+            
+            .send-bug-btn {
+                padding: 18px;
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Login Modal -->
+    <div class="modal active" id="loginModal">
+        <div class="modal-content">
+            <div class="modal-header">DRAKVERSE V2</div>
+            <div class="modal-body">
+                <p>Masukkan kredensial untuk mengakses sistem</p>
+                <div style="margin: 25px 0;">
+                    <input type="text" id="username" class="modal-input" placeholder="Username">
+                    <input type="password" id="password" class="modal-input" placeholder="Password">
+                </div>
+                <button class="modal-btn" id="loginBtn">MASUK</button>
+                <div id="errorMessage" class="error-message"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Result Popup -->
+    <div class="result-popup" id="resultPopup">
+        <h3>SUCCESS!</h3>
+        <p id="resultMessage">Bug berhasil dikirim!</p>
+        <button class="close-btn" id="closeResultBtn">TUTUP</button>
+    </div>
+    
+    <!-- Main Container -->
+    <div class="container" id="mainContainer" style="display: none;">
+        <div class="header">
+            <h1>Attack Menu</h1>
+            <div class="subtitle">DRAKVERSE V2</div>
+        </div>
+        
+        <div class="content">
+            <div class="section-title">Select Target & Bug</div>
+            
+            <div class="target-section">
+                <div class="input-label">Target number</div>
+                <div class="phone-input-container">
+                    <input type="text" class="phone-input" id="targetNumber" placeholder="+6212345678910">
+                </div>
+            </div>
+            
+            <div class="bug-section">
+                <div class="bug-select-label">SELECT BUG</div>
+                <select class="bug-select" id="bugSelect">
+                    <option value="">-- Pilih Bug --</option>
+                    <option value="force-close">Force Close</option>
+                    <option value="crash-ui">Crash UI</option>
+                    <option value="freeze">Freeze</option>
+                </select>
+            </div>
+            
+            <button class="send-bug-btn" id="sendBugBtn">
+                <i class="fas fa-bug"></i>
+                <span class="text">SEND BUG</span>
+                <i class="fas fa-spinner loading"></i>
+            </button>
+        </div>
+        
+        <div class="footer">
+            DRAKVERSE V2 System © 2024 | Attack Menu Interface
+        </div>
+    </div>
+
+    <script>
+        // Login System
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const errorMessage = document.getElementById('errorMessage');
+            
+            // Default credentials
+            const defaultUsername = "admin";
+            const defaultPassword = "dilzx123";
+            
+            if(username === defaultUsername && password === defaultPassword) {
+                // Hide login modal
+                document.getElementById('loginModal').classList.remove('active');
+                // Show main container after a delay
+                setTimeout(() => {
+                    document.getElementById('loginModal').style.display = 'none';
+                    document.getElementById('mainContainer').style.display = 'block';
+                    // Set default number
+                    document.getElementById('targetNumber').value = "+6212345678910";
+                }, 300);
+            } else {
+                errorMessage.textContent = "Username atau password salah!";
+                // Shake animation for error
+                const inputs = document.querySelectorAll('.modal-input');
+                inputs.forEach(input => {
+                    input.style.animation = 'none';
+                    setTimeout(() => {
+                        input.style.animation = 'shake 0.5s';
+                    }, 10);
+                });
+            }
+        });
+        
+        // Add shake animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+                20%, 40%, 60%, 80% { transform: translateX(5px); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Allow login with Enter key
+        document.getElementById('password').addEventListener('keypress', function(e) {
+            if(e.key === 'Enter') {
+                document.getElementById('loginBtn').click();
+            }
+        });
+        
+        // Send Bug Functionality
+        document.getElementById('sendBugBtn').addEventListener('click', function() {
+            const targetNumber = document.getElementById('targetNumber').value;
+            const bugSelect = document.getElementById('bugSelect').value;
+            const bugSelectText = document.getElementById('bugSelect').options[document.getElementById('bugSelect').selectedIndex].text;
+            
+            if(!targetNumber) {
+                showResult("ERROR", "Harap masukkan nomor target!", "error");
+                return;
+            }
+            
+            if(!bugSelect) {
+                showResult("ERROR", "Harap pilih bug yang akan dikirim!", "error");
+                return;
+            }
+            
+            // Show sending state
+            this.classList.add('sending');
+            this.disabled = true;
+            
+            // Simulate sending process (2 seconds)
+            setTimeout(() => {
+                // Reset button
+                this.classList.remove('sending');
+                this.disabled = false;
+                
+                // Show success message
+                showResult("SUCCESS!", `Bug <strong>${bugSelectText}</strong> berhasil dikirim ke <strong>${targetNumber}</strong>!`, "success");
+                
+                // Clear bug selection
+                document.getElementById('bugSelect').value = "";
+            }, 2000);
+        });
+        
+        // Close result popup
+        document.getElementById('closeResultBtn').addEventListener('click', function() {
+            document.getElementById('resultPopup').classList.remove('active');
+        });
+        
+        // Function to show result popup
+        function showResult(title, message, type) {
+            const popup = document.getElementById('resultPopup');
+            const messageElement = document.getElementById('resultMessage');
+            
+            // Set title and message
+            popup.querySelector('h3').textContent = title;
+            messageElement.innerHTML = message;
+            
+            // Set color based on type
+            if(type === "error") {
+                popup.style.borderColor = "#ff4444";
+                popup.querySelector('h3').style.color = "#ff4444";
+            } else {
+                popup.style.borderColor = "var(--accent)";
+                popup.querySelector('h3').style.color = "var(--accent)";
+            }
+            
+            // Show popup
+            popup.classList.add('active');
+            
+            // Auto close after 5 seconds
+            setTimeout(() => {
+                if(popup.classList.contains('active')) {
+                    popup.classList.remove('active');
+                }
+            }, 5000);
+        }
+        
+        // Close popup when clicking outside
+        document.getElementById('resultPopup').addEventListener('click', function(e) {
+            if(e.target === this) {
+                this.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
